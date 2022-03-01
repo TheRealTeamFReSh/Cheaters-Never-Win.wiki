@@ -29,8 +29,9 @@ In order to access those cheat codes and interact with their state, a resource i
 To access the content and fonctionality it is a matter of putting the right parameter inside a system:
 
 ```rust
-fn my_system(cheat_codes_res: Res<CheatCodeResource>):
+fn my_system(cheat_codes_res: Res<CheatCodeResource>) {
     // do something
+}
 ```
 
 This resource gives you some helper functions:
@@ -71,7 +72,7 @@ As I said before, cheat codes have a rarity ranging from `Mandatory` to `Legenda
 In order to pick the next cheat code using the rarity as the parameter you just need to call the helper function:
 
 ```rust
-fn my_system(cheat_codes_res: Res<CheatCodeResource>):
+fn my_system(cheat_codes_res: Res<CheatCodeResource>) {
     let next_code: CheatCodeKind = cheat_codes_res.get_next_code();
 }
 ```
@@ -90,7 +91,7 @@ Everything is done under the hood, you just have to call `get_next_code()`.
 This is done in the terminal, it is just a matter of taking the user input and sending it inside the resource to try to activate a new code:
 
 ```rust
-fn my_system(user_input: Res<String>, cheat_codes_res: Res<CheatCodeResource>):
+fn my_system(user_input: Res<String>, cheat_codes_res: Res<CheatCodeResource>) {
     let result: CheatCodeActivationResult = cheat_codes_res.activate_code(user_input);
 }
 ```
