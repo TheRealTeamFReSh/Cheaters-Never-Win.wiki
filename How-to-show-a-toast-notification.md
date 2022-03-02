@@ -1,9 +1,3 @@
-# Result
-
-Let's start with the result, I'm pressing Ctrl+T in this debug version to trigger the notification.
-
-![toast animation](https://media.discordapp.net/attachments/879281766387572796/948512625606656060/ezgif.com-gif-maker7.gif?width=832&height=468)
-
 # How does it work under the hood
 
 The toast is hidden above the screen. When an toast event is read, the toast plugin creates a new animation with the correct showing duration. This animation is sent to the animator, which rewinds and thus we have a working toast animation!
